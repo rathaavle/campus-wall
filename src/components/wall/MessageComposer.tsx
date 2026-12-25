@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 const CHAR_LIMIT = 280;
 
@@ -9,7 +9,7 @@ interface MessageComposerProps {
 }
 
 export default function MessageComposer({ onSubmit }: MessageComposerProps) {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
 
   const charCount = value.length;
   const trimmedLength = value.trim().length;
@@ -19,13 +19,13 @@ export default function MessageComposer({ onSubmit }: MessageComposerProps) {
   function handleSubmit() {
     if (isDisabled) return;
     onSubmit(value.trim());
-    setValue('');
+    setValue("");
   }
 
   return (
     <section
       aria-label="Write a post"
-      className="bg-brand-panel border border-brand-border rounded p-4"
+      className="bg-brand-panel border border-brand-border rounded-sm p-4"
     >
       <div className="flex flex-col gap-2">
         <label
@@ -46,7 +46,7 @@ export default function MessageComposer({ onSubmit }: MessageComposerProps) {
 
         <div className="flex items-center justify-between">
           <span
-            className={`text-xs ${isOverLimit ? 'text-red-500 font-semibold' : 'text-brand-muted'}`}
+            className={`text-xs ${isOverLimit ? "text-red-500 font-semibold" : "text-brand-muted"}`}
             aria-live="polite"
             aria-atomic="true"
           >

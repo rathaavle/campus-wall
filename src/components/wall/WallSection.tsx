@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { usePosts } from '../../lib/usePosts';
-import { DEMO_AUTHOR } from '../../lib/mockData';
-import WallHeader from './WallHeader';
-import MessageComposer from './MessageComposer';
-import PostFeed from './PostFeed';
+import { usePosts } from "../../lib/usePosts";
+import { DEMO_AUTHOR } from "../../lib/mockData";
+import WallHeader from "./WallHeader";
+import MessageComposer from "./MessageComposer";
+import PostFeed from "./PostFeed";
 
 export default function WallSection() {
   const { posts, addPost } = usePosts();
@@ -14,7 +14,7 @@ export default function WallSection() {
   }
 
   return (
-    <div className="bg-brand-panel border border-brand-border rounded">
+    <div className="bg-brand-panel border border-brand-border rounded-sm">
       <div className="p-4 flex flex-col gap-4">
         <WallHeader />
         <MessageComposer onSubmit={handleSubmit} />

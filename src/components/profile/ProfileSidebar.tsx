@@ -5,7 +5,7 @@ const NAV_LINKS = ["Wall", "Info", "Photos"] as const;
 
 export default function ProfileSidebar() {
   return (
-    <aside className="bg-brand-panel border border-brand-border rounded">
+    <aside className="bg-brand-panel border border-brand-border rounded-sm">
       {/* Avatar + name block */}
       <div className="flex flex-col items-center gap-2 p-4 border-b border-brand-border">
         <ProfileAvatar name={DEMO_AUTHOR.name} size="lg" />
@@ -27,7 +27,9 @@ export default function ProfileSidebar() {
           <span className="font-bold">Location:</span>{" "}
           <span className="text-brand-muted">{DEMO_AUTHOR.location}</span>
         </li>
-        <li className="pt-1 text-brand-muted leading-snug">{DEMO_AUTHOR.bio}</li>
+        <li className="pt-1 text-brand-muted leading-snug">
+          {DEMO_AUTHOR.bio}
+        </li>
       </ul>
 
       {/* Sidebar nav links */}
