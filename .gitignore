@@ -1,0 +1,6 @@
+# Kiro IDE spec and configuration files
+.kiro/*
+node_modules
+.next/*
+
+
