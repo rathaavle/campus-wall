@@ -10,6 +10,17 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Brand color tokens — Requirements 2.1, 2.5 */
+  --color-brand-primary: #3b5998;
+  --color-brand-secondary: #6d84b4;
+  --color-brand-light: #d8dfea;
+  --color-brand-bg: #e7ebf0;
+  --color-brand-panel: #ffffff;
+  --color-brand-border: #c4cde0;
+  --color-brand-text: #333333;
+  --color-brand-muted: #808080;
+  --color-brand-link: #3b5998;
 }
 
 @media (prefers-color-scheme: dark) {
