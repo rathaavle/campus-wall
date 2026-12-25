@@ -1,14 +1,23 @@
+import Link from "next/link";
 import { DEMO_AUTHOR } from "../../lib/mockData";
 import ProfileAvatar from "./ProfileAvatar";
 
-const NAV_LINKS = ["Wall", "Info", "Photos"] as const;
+const NAV_LINKS = [
+  { label: "Wall", href: "/wall" },
+  { label: "Info", href: "/profile" },
+  { label: "Photos", href: "/profile#photos" },
+] as const;
 
 export default function ProfileSidebar() {
   return (
     <aside className="bg-brand-panel border border-brand-border rounded-sm">
       {/* Avatar + name block */}
       <div className="flex flex-col items-center gap-2 p-4 border-b border-brand-border">
-        <ProfileAvatar name={DEMO_AUTHOR.name} size="lg" />
+        <ProfileAvatar
+          name={DEMO_AUTHOR.name}
+          size="lg"
+          imageSrc="/profile.png"
+        />
         <div className="text-center">
           <p className="font-bold text-sm text-brand-text leading-tight">
             {DEMO_AUTHOR.name}
@@ -35,14 +44,14 @@ export default function ProfileSidebar() {
       {/* Sidebar nav links */}
       <nav aria-label="Profile navigation">
         <ul>
-          {NAV_LINKS.map((link) => (
-            <li key={link}>
-              <a
-                href="#"
+          {NAV_LINKS.map(({ label, href }) => (
+            <li key={label}>
+              <Link
+                href={href}
                 className="block px-4 py-2 text-xs font-bold text-brand-link hover:underline focus:outline-none focus:ring-2 focus:ring-brand-primary border-b border-brand-border last:border-b-0"
               >
-                {link}
-              </a>
+                {label}
+              </Link>
             </li>
           ))}
         </ul>

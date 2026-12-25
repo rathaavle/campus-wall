@@ -2,5 +2,7 @@
 .kiro/*
 node_modules
 .next/*
+.env.local
+.env*.local
 
 

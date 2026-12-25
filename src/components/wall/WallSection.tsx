@@ -7,10 +7,10 @@ import MessageComposer from "./MessageComposer";
 import PostFeed from "./PostFeed";
 
 export default function WallSection() {
-  const { posts, addPost } = usePosts();
+  const { posts, loading, addPost, toggleLike, addComment } = usePosts();
 
-  function handleSubmit(message: string) {
-    addPost(DEMO_AUTHOR.name, message);
+  async function handleSubmit(message: string) {
+    await addPost(DEMO_AUTHOR.name, message);
   }
 
   return (
@@ -18,7 +18,18 @@ export default function WallSection() {
       <div className="p-4 flex flex-col gap-4">
         <WallHeader />
         <MessageComposer onSubmit={handleSubmit} />
-        <PostFeed posts={posts} />
+        {loading ? (
+          <div className="py-8 text-center text-sm text-brand-muted">
+            Loading posts…
+          </div>
+        ) : (
+          <PostFeed
+            posts={posts}
+            currentUser={DEMO_AUTHOR.name}
+            onLike={toggleLike}
+            onComment={addComment}
+          />
+        )}
       </div>
     </div>
   );

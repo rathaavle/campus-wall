@@ -5,21 +5,24 @@ import { useState } from "react";
 const CHAR_LIMIT = 280;
 
 interface MessageComposerProps {
-  onSubmit: (message: string) => void;
+  onSubmit: (message: string) => Promise<void>;
 }
 
 export default function MessageComposer({ onSubmit }: MessageComposerProps) {
   const [value, setValue] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const charCount = value.length;
   const trimmedLength = value.trim().length;
   const isOverLimit = charCount > CHAR_LIMIT;
-  const isDisabled = trimmedLength === 0 || isOverLimit;
+  const isDisabled = trimmedLength === 0 || isOverLimit || submitting;
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (isDisabled) return;
-    onSubmit(value.trim());
+    setSubmitting(true);
+    await onSubmit(value.trim());
     setValue("");
+    setSubmitting(false);
   }
 
   return (
@@ -59,7 +62,7 @@ export default function MessageComposer({ onSubmit }: MessageComposerProps) {
             disabled={isDisabled}
             className="bg-brand-primary text-white text-sm font-bold px-4 py-1.5 rounded hover:bg-brand-secondary disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-1 transition-colors"
           >
-            Share
+            {submitting ? "Sharing…" : "Share"}
           </button>
         </div>
       </div>
